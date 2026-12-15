@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#fff7f2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/hero-capture.webp">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/capture-portrait.webp">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -25,72 +25,55 @@
   </header>
 
   <main>
-    <!-- ============ HÉROS + DIAGNOSTIC ============ -->
+    <!-- ============ HÉROS + DIAGNOSTIC : la phrase à compléter ============ -->
     <section class="capture-hero" id="diagnostic">
-      <div class="halo halo--rose" style="width:520px;height:520px;left:-180px;top:60px"></div>
-      <div class="halo halo--peche" style="width:380px;height:380px;left:32%;bottom:-120px"></div>
-      <div class="conteneur capture-hero__grille">
-        <div class="capture-hero__texte">
-          <h1>La routine dont ta peau a <em>vraiment</em> besoin.</h1>
-          <p class="chapeau">4 questions, 60 secondes. Tu reçois ta routine coréenne sur mesure, le guide « 3 gestes, pas 10 » et 15&nbsp;% sur ta première commande.</p>
+      <div class="halo halo--rose" style="width:520px;height:520px;left:-200px;top:40px"></div>
+      <div class="halo halo--peche" style="width:380px;height:380px;left:38%;bottom:-140px"></div>
+      <div class="conteneur phrase-grille">
+        <div class="phrase-col">
+          <h1 class="phrase-titre">Complète la phrase. <em>On compose ta routine.</em></h1>
+          <p class="chapeau">Quatre blancs, soixante secondes. Tu reçois ta routine coréenne sur mesure, le guide « 3 gestes, pas 10 » et 15&nbsp;% sur ta première commande.</p>
 
-          <div class="quiz" data-quiz>
-            <div class="quiz__contenu">
-              <div class="quiz__progres">
-                <span data-compteur>Question 1 sur 4</span>
-                <span class="quiz__piste" aria-hidden="true"><i></i></span>
+          <div class="diagnostic" data-quiz>
+            <form class="diagnostic__form" novalidate>
+              <p class="phrase">
+                En fin de journée, ma peau est <button class="trou actif" type="button" data-trou="0" aria-label="Premier blanc : ta peau en fin de journée"><span data-mot>&nbsp;</span></button>,
+                mon souci n°1, c'est <button class="trou" type="button" data-trou="1" aria-label="Deuxième blanc : ton souci numéro 1"><span data-mot>&nbsp;</span></button>,
+                et ma routine aujourd'hui, c'est <button class="trou" type="button" data-trou="2" aria-label="Troisième blanc : ta routine actuelle"><span data-mot>&nbsp;</span></button>.
+                <span class="phrase__fin" data-fin>Envoie-la à <input class="trou trou--champ" type="text" name="prenom" placeholder="ton prénom" autocomplete="given-name" aria-label="Ton prénom" required>, sur <span class="insecable"><input class="trou trou--champ" type="email" name="email" placeholder="ton e-mail" autocomplete="email" inputmode="email" aria-label="Ton adresse e-mail" required>.</span></span>
+              </p>
+
+              <div class="reponses" data-reponses>
+                <fieldset class="reponses__groupe actif" data-groupe="0">
+                  <legend>1er blanc · ta peau le soir</legend>
+                  <label class="mot"><input type="radio" name="peau" value="seche" data-texte="sèche et tiraillée" data-esquisse="Essence Centella, en deux couches"><span>sèche<small>elle tire, elle pèle</small></span></label>
+                  <label class="mot"><input type="radio" name="peau" value="grasse" data-texte="brillante" data-esquisse="Huile Lotus le soir, sans décaper"><span>grasse<small>elle brille partout</small></span></label>
+                  <label class="mot"><input type="radio" name="peau" value="mixte" data-texte="mixte" data-esquisse="Sérum Riz sur la zone T"><span>mixte<small>brillante au centre</small></span></label>
+                  <label class="mot"><input type="radio" name="peau" value="sensible" data-texte="sensible" data-esquisse="3 gestes, zéro gommage"><span>sensible<small>elle chauffe, elle rougit</small></span></label>
+                </fieldset>
+                <fieldset class="reponses__groupe" data-groupe="1">
+                  <legend>2e blanc · ton souci n°1</legend>
+                  <label class="mot"><input type="radio" name="souci" value="rougeurs" data-texte="les rougeurs" data-esquisse="Tapoter, ne jamais frotter"><span>les rougeurs<small>joues, nez, menton</small></span></label>
+                  <label class="mot"><input type="radio" name="souci" value="imperfections" data-texte="les imperfections" data-esquisse="3 gouttes de sérum le soir"><span>les imperfections<small>boutons, pores visibles</small></span></label>
+                  <label class="mot"><input type="radio" name="souci" value="eclat" data-texte="le teint terne" data-esquisse="Sérum Riz le matin"><span>le teint terne<small>l'air fatigué</small></span></label>
+                  <label class="mot"><input type="radio" name="souci" value="deshydratation" data-texte="les tiraillements" data-esquisse="Adieu le nettoyant moussant"><span>les tiraillements<small>après la douche</small></span></label>
+                </fieldset>
+                <fieldset class="reponses__groupe" data-groupe="2">
+                  <legend>3e blanc · ta routine actuelle</legend>
+                  <label class="mot"><input type="radio" name="routine" value="aucune" data-texte="de l'eau et du savon" data-esquisse="On démarre en douceur"><span>eau et savon<small>rien de plus</small></span></label>
+                  <label class="mot"><input type="radio" name="routine" value="simple" data-texte="2 ou 3 produits" data-esquisse="On garde l'essentiel"><span>2 ou 3 produits<small>crème, parfois un sérum</small></span></label>
+                  <label class="mot"><input type="radio" name="routine" value="chargee" data-texte="5 produits ou plus" data-esquisse="On allège ton étagère"><span>5 produits ou plus<small>une étagère entière</small></span></label>
+                  <label class="mot"><input type="radio" name="routine" value="variable" data-texte="un peu de tout" data-esquisse="On pose un rituel stable"><span>ça change tout le temps<small>je teste, j'abandonne</small></span></label>
+                </fieldset>
               </div>
 
-              <form novalidate>
-                <fieldset class="quiz__etape active">
-                  <legend>Comment est ta peau en fin de journée ?</legend>
-                  <div class="choix">
-                    <label><input type="radio" name="peau" value="seche"><span>Sèche<small>Elle tire, elle pèle par endroits</small></span></label>
-                    <label><input type="radio" name="peau" value="grasse"><span>Grasse<small>Elle brille sur tout le visage</small></span></label>
-                    <label><input type="radio" name="peau" value="mixte"><span>Mixte<small>Brillante au centre, sèche sur les joues</small></span></label>
-                    <label><input type="radio" name="peau" value="sensible"><span>Sensible<small>Elle rougit, chauffe ou picote</small></span></label>
-                  </div>
-                </fieldset>
-
-                <fieldset class="quiz__etape">
-                  <legend>Qu'est-ce qui te gêne le plus dans le miroir ?</legend>
-                  <div class="choix">
-                    <label><input type="radio" name="souci" value="rougeurs"><span>Les rougeurs<small>Joues, nez, contour de la bouche</small></span></label>
-                    <label><input type="radio" name="souci" value="imperfections"><span>Les imperfections<small>Boutons, points noirs, pores visibles</small></span></label>
-                    <label><input type="radio" name="souci" value="eclat"><span>Le teint terne<small>L'air fatigué, même reposée</small></span></label>
-                    <label><input type="radio" name="souci" value="deshydratation"><span>Les tiraillements<small>Après la douche ou le nettoyage</small></span></label>
-                  </div>
-                </fieldset>
-
-                <fieldset class="quiz__etape">
-                  <legend>Ta routine actuelle, honnêtement ?</legend>
-                  <div class="choix">
-                    <label><input type="radio" name="routine" value="aucune"><span>Eau et savon<small>Rien de plus</small></span></label>
-                    <label><input type="radio" name="routine" value="simple"><span>2 ou 3 produits<small>Nettoyant, crème, parfois un sérum</small></span></label>
-                    <label><input type="radio" name="routine" value="chargee"><span>5 produits ou plus<small>J'ai une étagère entière</small></span></label>
-                    <label><input type="radio" name="routine" value="variable"><span>Ça change tout le temps<small>Je teste, j'abandonne, je recommence</small></span></label>
-                  </div>
-                </fieldset>
-
-                <fieldset class="quiz__etape">
-                  <legend>Où t'envoie-t-on ta routine ?</legend>
-                  <div class="champ">
-                    <label for="prenom">Ton prénom</label>
-                    <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
-                  </div>
-                  <div class="champ">
-                    <label for="email">Ton adresse e-mail</label>
-                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-                  </div>
-                </fieldset>
-
-                <div class="quiz__nav">
-                  <button class="retour" type="button" data-retour hidden>Retour</button>
-                  <button class="btn" type="button" data-suivant>Continuer</button>
-                </div>
-              </form>
-              <p class="quiz__mention">Gratuit. Un e-mail utile par semaine, désinscription en un clic.</p>
-            </div>
+              <div class="diagnostic__envoi" data-envoi>
+                <button class="btn btn--large" type="submit">Recevoir ma routine gratuite
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <p class="diagnostic__mention">Gratuit. Un e-mail utile par semaine, désinscription en un clic.</p>
+              </div>
+            </form>
 
             <div class="succes" data-succes aria-live="polite">
               <h2>C'est envoyé, <span data-prenom>toi</span> !</h2>
@@ -110,9 +93,19 @@
           </div>
         </div>
 
-        <div class="capture-hero__photo">
-          <img src="images/hero-capture.webp" alt="Femme qui touche sa joue, peau lumineuse et apaisée" width="1100" height="1375" fetchpriority="high">
-        </div>
+        <aside class="phrase-cote" aria-label="Aperçu de ta routine">
+          <figure class="phrase-photo">
+            <img src="images/capture-portrait.webp" alt="Jeune femme à la peau nette, la main dans les cheveux" width="900" height="1125" fetchpriority="high">
+          </figure>
+          <div class="esquisse" aria-live="polite">
+            <p class="esquisse__titre">Ta routine se dessine…</p>
+            <ol>
+              <li data-esquisse-ligne="0"><span>&nbsp;</span></li>
+              <li data-esquisse-ligne="1"><span>&nbsp;</span></li>
+              <li data-esquisse-ligne="2"><span>&nbsp;</span></li>
+            </ol>
+          </div>
+        </aside>
       </div>
     </section>
 

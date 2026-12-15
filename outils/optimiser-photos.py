@@ -19,7 +19,6 @@ SORTIE.mkdir(exist_ok=True)
 PHOTOS = [
     # Héros
     ("hero-accueil", "1782931684641-39b88b348e1e", 1100, (4, 5), (0.5, 0.35)),
-    ("hero-capture", "1670201203116-26644750a726", 1100, (4, 5), (0.5, 0.4)),
     # Affiches des vidéos (16:9 et 9:16)
     ("video-rituel", "1728727217834-b190862837a3", 1600, (16, 9), (0.5, 0.4)),
     ("video-vente", "1581182800629-7d90925ad072", 1600, (16, 9), (0.5, 0.35)),
@@ -59,6 +58,8 @@ PHOTOS = [
     ("carnet-j7", "1728727187824-85f1c610a671", 720, (1, 1), (0.26, 0.4)),
     ("carnet-j14", "1728727217834-b190862837a3", 720, (1, 1), (0.14, 0.4)),
     ("carnet-j28", "1728727267814-792db55ce678", 720, (1, 1), (0.0, 0.4)),
+    # Page de capture : portrait de la même modèle que le carnet
+    ("capture-portrait", "1728727375957-b67c0468ca1b", 900, (4, 5), (0.43, 0.35)),
     # Bénéfices : une photo par bande
     ("benefice-centella", "1750437527283-2958f14e15ce", 900, (5, 6), (0.5, 0.5)),
     ("benefice-reveil", "1552650272-b8a34e21bc4b", 900, (5, 6), (0.55, 0.4)),

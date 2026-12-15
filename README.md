@@ -6,7 +6,7 @@ Tunnel de vente complet pour une marque de soins coréens (exemple fictif « YEO
 
 | Page | Fichier | Rôle |
 |---|---|---|
-| Page de capture | `capture.html` | Diagnostic peau en 4 questions, routine personnalisée et code `BIENVENUE15` (-15 %) |
+| Page de capture | `capture.html` | Diagnostic peau en phrase à compléter (3 blancs + prénom et e-mail), routine qui s'écrit en direct et code `BIENVENUE15` (-15 %) |
 | Landing page | `index.html` | Présentation de la marque, de la gamme, des ingrédients et du rituel |
 | Page de vente | `vente.html` | Vidéo de vente, coffret, avis, cadeaux, bloc prix + garantie, formules et bon de commande |
 

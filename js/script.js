@@ -395,15 +395,17 @@
     etat(0);
   })();
 
-  /* ---------- Page de capture : diagnostic en 4 étapes ---------- */
+  /* ---------- Page de capture : diagnostic en phrase à compléter ----------
+     Trois blancs à remplir avec des mots, puis prénom et e-mail glissés dans la phrase. */
   var quiz = document.querySelector("[data-quiz]");
   if (quiz) {
-    var etapes = quiz.querySelectorAll(".quiz__etape");
-    var piste = quiz.querySelector(".quiz__piste i");
-    var compteur = quiz.querySelector("[data-compteur]");
-    var suivant = quiz.querySelector("[data-suivant]");
-    var retour = quiz.querySelector("[data-retour]");
-    var index = 0;
+    var form = quiz.querySelector("form");
+    var trous = Array.prototype.slice.call(quiz.querySelectorAll("button.trou"));
+    var groupes = Array.prototype.slice.call(quiz.querySelectorAll(".reponses__groupe"));
+    var fin = quiz.querySelector("[data-fin]");
+    var envoi = quiz.querySelector("[data-envoi]");
+    var champs = Array.prototype.slice.call(quiz.querySelectorAll(".trou--champ"));
+    var lignes = document.querySelectorAll("[data-esquisse-ligne]");
 
     var ROUTINES = {
       seche: "Essence Centella en deux couches, matin et soir, pour remettre de l'eau dans la peau.",
@@ -418,46 +420,74 @@
       deshydratation: "Pour les tiraillements : remplace ton nettoyant moussant par l'huile Lotus."
     };
 
-    function montrer(i) {
-      etapes.forEach(function (e, k) { e.classList.toggle("active", k === i); });
-      piste.style.width = ((i + 1) / etapes.length) * 100 + "%";
-      compteur.textContent = "Question " + (i + 1) + " sur " + etapes.length;
-      retour.hidden = i === 0;
-      suivant.innerHTML = i === etapes.length - 1
-        ? "Recevoir ma routine gratuite"
-        : 'Continuer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-      index = i;
+    function choisi(i) { return groupes[i].querySelector("input:checked"); }
+
+    function activer(i) {
+      trous.forEach(function (t, k) { t.classList.toggle("actif", k === i); });
+      groupes.forEach(function (g, k) { g.classList.toggle("actif", k === i); });
+      form.classList.toggle("complet", i === -1);
     }
 
-    function etapeValide(i) {
-      var e = etapes[i];
-      var radios = e.querySelectorAll("input[type=radio]");
-      if (radios.length) {
-        var ok = Array.prototype.some.call(radios, function (r) { return r.checked; });
-        if (!ok) { e.querySelector(".choix").animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 280 }); }
-        return ok;
-      }
-      var valide = true;
-      e.querySelectorAll("input[required]").forEach(function (champ) {
-        var bon = champ.checkValidity() && champ.value.trim() !== "";
-        champ.classList.toggle("erreur", !bon);
-        if (!bon && valide) { champ.focus(); valide = false; }
-      });
-      return valide;
+    function ecrire(el, texte) {
+      var span = el.querySelector("span");
+      span.textContent = texte;
+      el.classList.remove("ecrit");
+      void el.offsetWidth;
+      el.classList.add("ecrit");
     }
 
-    // Passe automatiquement à la question suivante quand on choisit une réponse
-    quiz.querySelectorAll(".choix input").forEach(function (r) {
-      r.addEventListener("change", function () {
-        if (index < etapes.length - 1) setTimeout(function () { montrer(index + 1); }, reduit ? 0 : 260);
+    function ajusterChamp(c) {
+      var n = Math.max(c.value.length, c.placeholder.length) + 1;
+      c.style.width = Math.min(n, 30) + "ch";
+    }
+
+    trous.forEach(function (t, i) { t.addEventListener("click", function () { activer(i); }); });
+
+    groupes.forEach(function (g, i) {
+      g.querySelectorAll("input").forEach(function (r) {
+        r.addEventListener("change", function () {
+          ecrire(trous[i], r.getAttribute("data-texte"));
+          trous[i].classList.add("rempli");
+          if (lignes[i]) ecrire(lignes[i], r.getAttribute("data-esquisse"));
+          var suivant = groupes.findIndex(function (_, k) { return !choisi(k); });
+          setTimeout(function () {
+            if (suivant === -1) {
+              activer(-1);
+              fin.classList.add("visible");
+              envoi.classList.add("visible");
+              if (!champs[0].value) champs[0].focus({ preventScroll: true });
+            } else {
+              activer(suivant);
+            }
+          }, reduit ? 0 : 380);
+        });
       });
     });
 
-    suivant.addEventListener("click", function () {
-      if (!etapeValide(index)) return;
-      if (index < etapes.length - 1) { montrer(index + 1); return; }
+    champs.forEach(function (c) {
+      ajusterChamp(c);
+      c.addEventListener("input", function () { ajusterChamp(c); c.classList.remove("erreur"); });
+    });
 
-      var f = new FormData(quiz.querySelector("form"));
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var manque = groupes.findIndex(function (_, k) { return !choisi(k); });
+      if (manque !== -1) {
+        activer(manque);
+        trous[manque].classList.remove("secoue");
+        void trous[manque].offsetWidth;
+        trous[manque].classList.add("secoue");
+        return;
+      }
+      var valide = true;
+      champs.forEach(function (c) {
+        var bon = c.checkValidity() && c.value.trim() !== "";
+        c.classList.toggle("erreur", !bon);
+        if (!bon && valide) { c.focus(); valide = false; }
+      });
+      if (!valide) return;
+
+      var f = new FormData(form);
       var donnees = {
         prenom: (f.get("prenom") || "").toString().trim(),
         email: (f.get("email") || "").toString().trim(),
@@ -468,7 +498,7 @@
       };
       envoyerProspect(donnees);
 
-      var succes = document.querySelector("[data-succes]");
+      var succes = quiz.querySelector("[data-succes]");
       succes.querySelector("[data-prenom]").textContent = donnees.prenom || "toi";
       var liste = succes.querySelector("[data-routine]");
       liste.innerHTML = "";
@@ -478,13 +508,9 @@
         li.textContent = t;
         liste.appendChild(li);
       });
-      quiz.querySelector(".quiz__contenu").hidden = true;
+      form.classList.add("envoye");
       succes.classList.add("active");
     });
-
-    retour.addEventListener("click", function () { if (index > 0) montrer(index - 1); });
-    quiz.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); suivant.click(); });
-    montrer(0);
 
     var copier = document.querySelector("[data-copier]");
     if (copier) {
