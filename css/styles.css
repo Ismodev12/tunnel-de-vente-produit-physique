@@ -1262,6 +1262,18 @@ figure { margin: 0; }
 /* =====================================================================
    Bénéfices : bandes photo qui s'ouvrent une à une (page de vente)
    ===================================================================== */
+/* fond : lueur rouge profond qui monte du coin bas-gauche et se fond dans le noir */
+.section-bandes {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(120, 26, 28, 0.55) 0%, rgba(120, 26, 28, 0) 60%),
+    linear-gradient(32deg, #5e1618 0%, #42100f 34%, #260a0b 68%, #120606 100%);
+  color: var(--blanc);
+}
+.section-bandes .bandes-entete h2 { color: var(--blanc); }
+.section-bandes .bandes-entete h2 em { color: #f4a3b4; }
+.section-bandes .bandes-entete p { color: rgba(255, 255, 255, 0.72); }
+.section-bandes .bande { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
 .bandes-entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 64px; flex-wrap: wrap; }
 .bandes-entete h2 { max-width: 14ch; }
 .bandes-entete p { max-width: 520px; margin: 0; font-size: clamp(20px, 1.7vw, 22px); color: var(--prune-doux); }
