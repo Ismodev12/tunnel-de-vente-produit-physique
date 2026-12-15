@@ -1262,12 +1262,12 @@ figure { margin: 0; }
 /* =====================================================================
    Bénéfices : bandes photo qui s'ouvrent une à une (page de vente)
    ===================================================================== */
-/* fond : lueur rouge profond qui monte du coin bas-gauche et se fond dans le noir */
+/* fond : lueur framboise qui monte du coin bas-gauche et se fond dans le prune presque noir */
 .section-bandes {
   position: relative;
   background:
-    radial-gradient(120% 90% at 0% 100%, rgba(120, 26, 28, 0.55) 0%, rgba(120, 26, 28, 0) 60%),
-    linear-gradient(32deg, #5e1618 0%, #42100f 34%, #260a0b 68%, #120606 100%);
+    radial-gradient(120% 90% at 0% 100%, rgba(194, 51, 90, 0.42) 0%, rgba(194, 51, 90, 0) 60%),
+    linear-gradient(32deg, #6e1d3f 0%, #4a1431 34%, #2a0d20 68%, #140612 100%);
   color: var(--blanc);
 }
 .section-bandes .bandes-entete h2 { color: var(--blanc); }
