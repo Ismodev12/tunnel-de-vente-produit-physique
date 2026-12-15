@@ -698,14 +698,6 @@ figure { margin: 0; }
   .semaine__point i { display: none; }
 }
 
-.cadeaux { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.5vw, 28px); }
-.cadeau { display: grid; grid-template-columns: 76px 1fr; gap: 22px; align-items: start; padding: 32px; background: var(--blanc); border-radius: var(--rayon); box-shadow: var(--ombre-s); }
-.cadeau__icone { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: var(--rose-pale); color: var(--framboise); }
-.cadeau__icone svg { width: 36px; height: 36px; }
-.cadeau h3 { font-size: clamp(23px, 2vw, 27px); }
-.cadeau p { margin-top: 10px; color: var(--prune-doux); font-size: 19px; }
-.cadeau .val { display: block; margin-top: 12px; font-weight: 700; font-size: 17px; color: var(--feuille); }
-@media (max-width: 860px) { .cadeaux { grid-template-columns: 1fr; } .cadeau { grid-template-columns: 1fr; } }
 
 /* Formules */
 .formules { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); align-items: stretch; }
@@ -1048,3 +1040,96 @@ figure { margin: 0; }
 .credit-rare a { color: rgba(255, 247, 242, 0.8); }
 .chat__r:not(.ouvert) .chat__r-in { visibility: hidden; transition: visibility 0s linear 0.42s; }
 .compteur > span[aria-hidden] { align-items: center; }
+
+/* =====================================================================
+   Cadeaux : étiquettes suspendues à une cordelette (page de vente)
+   ===================================================================== */
+.section-cadeaux { background: linear-gradient(180deg, var(--creme) 0%, var(--rose-pale) 100%); }
+.cadeaux-entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 64px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vw, 36px); }
+.cadeaux-entete > div { max-width: 620px; }
+.cadeaux-entete > div p { margin-top: 20px; font-size: clamp(20px, 1.7vw, 23px); color: var(--prune-doux); }
+.cadeaux-total { display: flex; align-items: center; gap: 18px; margin: 0; }
+.cadeaux-total__chiffre { display: inline-flex; align-items: flex-start; font-family: var(--titre); font-size: clamp(76px, 8vw, 112px); line-height: 1; color: var(--framboise); letter-spacing: -0.03em; }
+.cadeaux-total__euro { font-size: 0.55em; margin-top: 0.1em; margin-left: 0.04em; }
+.cadeaux-total__texte { max-width: 12ch; font-weight: 700; font-size: 19px; line-height: 1.3; }
+
+.guirlande { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); padding-bottom: 30px; }
+.guirlande__corde { position: absolute; left: -2%; top: 0; width: 104%; height: 120px; overflow: visible; pointer-events: none; z-index: 2; }
+.guirlande__corde path { fill: none; stroke: var(--framboise); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.guirlande__noeud { position: absolute; left: 50%; top: 58px; width: 96px; transform: translateX(-50%); fill: var(--framboise); z-index: 3; filter: drop-shadow(0 6px 10px rgba(159, 35, 71, 0.3)); }
+.etiquette-fil { position: relative; padding-top: calc(var(--accroche) + var(--fil)); }
+/* le fil, de la corde jusqu'à l'œillet de l'étiquette */
+.etiquette-fil::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: var(--accroche);
+  width: 2px;
+  height: calc(var(--fil) + 30px);
+  margin-left: -1px;
+  background: var(--framboise);
+  z-index: 2;
+}
+.etiquette {
+  position: relative;
+  padding: 50px 18px 24px;
+  background: var(--blanc);
+  border-radius: 6px 6px 22px 22px;
+  clip-path: polygon(16% 0, 84% 0, 100% 34px, 100% 100%, 0 100%, 0 34px);
+  transform-origin: 50% 30px;
+  transform: rotate(var(--rot));
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.etiquette-fil { filter: drop-shadow(0 22px 28px rgba(51, 21, 42, 0.16)); }
+/* l'œillet */
+.etiquette::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--rose-pale);
+  box-shadow: inset 0 2px 4px rgba(51, 21, 42, 0.25), 0 0 0 4px #f6c9d2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .etiquette-fil:hover .etiquette { transform: rotate(0deg) translateY(-6px); }
+  .etiquette-fil:hover .etiquette__photo img { transform: scale(1.05); }
+}
+.etiquette__photo { aspect-ratio: 4 / 4.4; border-radius: 14px; overflow: hidden; background: var(--creme-2); }
+.etiquette__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+.etiquette__num { display: block; margin-top: 18px; font-family: var(--titre); font-style: italic; font-size: 22px; color: var(--framboise); }
+.etiquette h3 { margin-top: 2px; font-size: clamp(22px, 1.9vw, 26px); }
+.etiquette p { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--prune-doux); }
+.etiquette__valeur { display: flex; align-items: baseline; gap: 12px; margin-top: 16px !important; padding-top: 14px; border-top: 1px dashed rgba(51, 21, 42, 0.2); }
+.etiquette__valeur s { font-size: 18px; color: var(--prune-doux); }
+.etiquette__valeur span { font-family: var(--titre); font-style: italic; font-size: 26px; color: var(--feuille); }
+
+/* balancement à l'apparition */
+@keyframes balance {
+  0% { transform: rotate(calc(var(--rot) + 14deg)); }
+  30% { transform: rotate(calc(var(--rot) - 8deg)); }
+  55% { transform: rotate(calc(var(--rot) + 4deg)); }
+  78% { transform: rotate(calc(var(--rot) - 1.5deg)); }
+  100% { transform: rotate(var(--rot)); }
+}
+.js .etiquette-fil[data-apparition] { transform: none; }
+.js .etiquette-fil.visible .etiquette { animation: balance 1.8s cubic-bezier(0.37, 0, 0.63, 1) var(--delai, 0s) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .js .etiquette-fil.visible .etiquette { animation: none; }
+  .etiquette { transition: none; }
+}
+
+@media (max-width: 1080px) {
+  .guirlande { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; max-width: 760px; margin: 0 auto; }
+  .guirlande__corde, .guirlande__noeud { display: none; }
+  .etiquette-fil { --accroche: 14px !important; --fil: 22px !important; }
+  /* petit clou d'accroche au bout du fil */
+  .etiquette-fil::after { content: ""; position: absolute; left: 50%; top: 6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--framboise); }
+}
+@media (max-width: 560px) {
+  .guirlande { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin: 0 auto; }
+  .cadeaux-total__texte { max-width: none; }
+}

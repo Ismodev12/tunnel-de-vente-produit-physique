@@ -231,46 +231,60 @@
     </section>
 
     <!-- ============ CADEAUX ============ -->
-    <section class="section" id="cadeaux">
-      <div class="halo halo--rose" style="width:440px;height:440px;right:-160px;top:60px"></div>
+    <section class="section section-cadeaux" id="cadeaux">
       <div class="conteneur">
-        <div class="entete-section" data-apparition>
-          <h2>Glissés dans <em>chaque coffret</em>, offerts.</h2>
-          <p>Quatre attentions pour que ton rituel commence dans les meilleures conditions. Valeur totale : 41&nbsp;€.</p>
+        <div class="cadeaux-entete" data-apparition>
+          <div>
+            <h2>Sous le papier de soie, <em>quatre surprises.</em></h2>
+            <p>Glissées dans chaque coffret, sans supplément. Pour que ton rituel commence comme un vrai moment à toi.</p>
+          </div>
+          <p class="cadeaux-total"><span class="cadeaux-total__chiffre"><span class="compteur" data-compteur-depart="00">41</span><span class="cadeaux-total__euro">€</span></span><span class="cadeaux-total__texte">de cadeaux offerts avec chaque coffret</span></p>
         </div>
-        <div class="cadeaux">
-          <article class="cadeau" data-apparition>
-            <div class="cadeau__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-4 4-7 9-7s9 3 9 7"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/><path d="M12 5c-1 1.5-1 3.5 0 5 1-1.5 1-3.5 0-5z"/></svg></div>
-            <div>
-              <h3>Le bandeau éponge rose</h3>
-              <p>Pour garder les cheveux loin du visage pendant ton rituel. Doux, lavable, très vite indispensable.</p>
-              <span class="val">Valeur 9&nbsp;€</span>
-            </div>
-          </article>
-          <article class="cadeau" data-apparition style="--delai:.08s">
-            <div class="cadeau__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="3"/><path d="M4 6.5h16v2.5H4z"/><path d="M9 14h6"/></svg></div>
-            <div>
-              <h3>La Crème Nuage en format 10 ml</h3>
-              <p>Pour sceller l'hydratation la nuit et découvrir le quatrième soin de la gamme.</p>
-              <span class="val">Valeur 6&nbsp;€</span>
-            </div>
-          </article>
-          <article class="cadeau" data-apparition>
-            <div class="cadeau__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h4"/></svg></div>
-            <div>
+
+        <div class="guirlande">
+          <svg class="guirlande__corde" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C300 110 900 110 1200 30"/></svg>
+          <svg class="guirlande__noeud" viewBox="0 0 120 90" aria-hidden="true">
+            <path d="M60 30C44 6 12 2 10 22s30 22 50 8z"/>
+            <path d="M60 30C76 6 108 2 110 22s-30 22-50 8z"/>
+            <path d="M56 34 38 84l12-6 8 10 6-52zM64 34l18 50-12-6-8 10-6-52z" opacity=".85"/>
+            <circle cx="60" cy="31" r="8"/>
+          </svg>
+          <div class="etiquette-fil" style="--accroche:60px;--fil:46px;--rot:-4deg;--delai:0.00s" data-apparition>
+            <article class="etiquette">
+              <div class="etiquette__photo"><img src="images/cadeau-bandeau.webp" alt="Femme souriante avec un bandeau éponge, du soin sur la joue" loading="lazy" width="800" height="1000"></div>
+              <span class="etiquette__num">N°1</span>
+              <h3>Le bandeau éponge</h3>
+              <p>Pour garder tes cheveux loin du visage pendant ton rituel. Tout doux, lavable, vite indispensable.</p>
+              <p class="etiquette__valeur"><s>9&nbsp;€</s><span>Offert</span></p>
+            </article>
+          </div>
+          <div class="etiquette-fil" style="--accroche:87px;--fil:18px;--rot:3deg;--delai:0.12s" data-apparition>
+            <article class="etiquette">
+              <div class="etiquette__photo"><img src="images/cadeau-creme.webp" alt="Petit pot de crème rose ouvert" loading="lazy" width="800" height="1000"></div>
+              <span class="etiquette__num">N°2</span>
+              <h3>La Crème Nuage 10&nbsp;ml</h3>
+              <p>Le quatrième soin de la gamme en format découverte, pour sceller l'hydratation pendant la nuit.</p>
+              <p class="etiquette__valeur"><s>6&nbsp;€</s><span>Offert</span></p>
+            </article>
+          </div>
+          <div class="etiquette-fil" style="--accroche:87px;--fil:64px;--rot:-2.5deg;--delai:0.24s" data-apparition>
+            <article class="etiquette">
+              <div class="etiquette__photo"><img src="images/cadeau-carnet.webp" alt="Carnet rose et stylo doré entourés de pivoines" loading="lazy" width="800" height="1000"></div>
+              <span class="etiquette__num">N°3</span>
               <h3>Le carnet « Ma peau en 28 jours »</h3>
-              <p>Un guide jour par jour : quoi faire, quoi éviter, et une page pour noter tes progrès chaque semaine.</p>
-              <span class="val">Valeur 12&nbsp;€</span>
-            </div>
-          </article>
-          <article class="cadeau" data-apparition style="--delai:.08s">
-            <div class="cadeau__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 9a4 4 0 0 1 8 0"/><path d="M4 9l2-3h12l2 3"/></svg></div>
-            <div>
-              <h3>La trousse de voyage en coton</h3>
-              <p>Pour emporter ton rituel partout, du week-end chez des amis aux vacances au soleil.</p>
-              <span class="val">Valeur 14&nbsp;€</span>
-            </div>
-          </article>
+              <p>Un guide jour par jour, et une page pour noter tes progrès chaque semaine.</p>
+              <p class="etiquette__valeur"><s>12&nbsp;€</s><span>Offert</span></p>
+            </article>
+          </div>
+          <div class="etiquette-fil" style="--accroche:60px;--fil:28px;--rot:4deg;--delai:0.36s" data-apparition>
+            <article class="etiquette">
+              <div class="etiquette__photo"><img src="images/cadeau-trousse.webp" alt="Trousse rose ouverte avec quelques soins" loading="lazy" width="800" height="1000"></div>
+              <span class="etiquette__num">N°4</span>
+              <h3>La trousse de voyage</h3>
+              <p>Pour emporter ton rituel partout, du week-end chez une amie aux vacances au soleil.</p>
+              <p class="etiquette__valeur"><s>14&nbsp;€</s><span>Offert</span></p>
+            </article>
+          </div>
         </div>
       </div>
     </section>

@@ -1,11 +1,13 @@
 """Télécharge les photos Unsplash du tunnel et les optimise en WebP.
 
-Usage : python outils/optimiser-photos.py
+Usage : python outils/optimiser-photos.py            (toutes les photos)
+        python outils/optimiser-photos.py cadeau-     (seulement celles dont le nom commence ainsi)
 Chaque entrée : nom du fichier, id Unsplash, largeur, ratio (l, h) ou None, centrage (x, y).
 Les photos Unsplash sont libres d'utilisation commerciale (licence Unsplash).
 """
 import io
 import pathlib
+import sys
 import urllib.request
 
 from PIL import Image, ImageOps
@@ -47,6 +49,11 @@ PHOTOS = [
     ("avis-4", "1758598304384-1f678eabdd4f", 240, (1, 1), (0.55, 0.4)),
     ("avis-5", "1770393391946-7d9b658deec3", 240, (1, 1), (0.5, 0.25)),
     ("avis-6", "1783503714468-52b54555d539", 240, (1, 1), (0.5, 0.4)),
+    # Cadeaux offerts
+    ("cadeau-bandeau", "1609357912334-e96886c0212b", 800, (4, 5), (0.5, 0.3)),
+    ("cadeau-creme", "1611080541599-8c6dbde6ed28", 800, (4, 5), (0.5, 0.5)),
+    ("cadeau-carnet", "1590708024614-4edd2104a840", 800, (4, 5), (0.5, 0.45)),
+    ("cadeau-trousse", "1538022890810-8f4000ca9a10", 800, (4, 5), (0.5, 0.75)),
 ]
 
 
@@ -59,7 +66,10 @@ def telecharger(photo_id: str) -> Image.Image:
 
 def main() -> None:
     total = 0
+    filtre = sys.argv[1] if len(sys.argv) > 1 else ""
     for nom, photo_id, largeur, ratio, centre in PHOTOS:
+        if not nom.startswith(filtre):
+            continue
         im = telecharger(photo_id)
         if ratio:
             hauteur = round(largeur * ratio[1] / ratio[0])
