@@ -246,6 +246,36 @@
     o.observe(el);
   });
 
+  /* ---------- Page de vente : bandes photo des bénéfices ----------
+     Une bande ouverte à la fois : au clic, au clavier, ou au survol sur ordinateur. */
+  (function bandes() {
+    const racine = document.querySelector("[data-bandes]");
+    if (!racine) return;
+    const items = Array.from(racine.querySelectorAll(".bande"));
+    const survol = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)");
+    let minuteur;
+
+    function ouvrir(bande) {
+      items.forEach((b) => {
+        const on = b === bande;
+        b.classList.toggle("ouverte", on);
+        b.querySelector(".bande__declencheur").setAttribute("aria-expanded", String(on));
+        b.querySelector(".bande__contenu").inert = !on;
+      });
+    }
+
+    items.forEach((b) => {
+      b.querySelector(".bande__declencheur").addEventListener("click", () => ouvrir(b));
+      b.addEventListener("mouseenter", () => {
+        if (!survol.matches) return;
+        clearTimeout(minuteur);
+        minuteur = setTimeout(() => ouvrir(b), 110);
+      });
+      b.addEventListener("mouseleave", () => clearTimeout(minuteur));
+    });
+    ouvrir(items.find((b) => b.classList.contains("ouverte")) || items[0]);
+  })();
+
   /* ---------- Page de vente : le carnet de peau qu'on feuillette ----------
      Chaque double page est un onglet. Sur grand écran, la page tourne en 3D :
      une feuille clonée pivote autour de la reliure pendant que le contenu change dessous. */
