@@ -29,17 +29,17 @@
     <section class="capture-hero" id="diagnostic">
       <div class="halo halo--rose" style="width:520px;height:520px;left:-200px;top:40px"></div>
       <div class="halo halo--peche" style="width:380px;height:380px;left:38%;bottom:-140px"></div>
-      <div class="conteneur phrase-grille">
+      <div class="conteneur phrase-scene">
         <div class="phrase-col">
-          <h1 class="phrase-titre">Complète la phrase. <em>On compose ta routine.</em></h1>
+          <h1 class="phrase-titre">Complète la phrase, <em>on compose ta routine.</em></h1>
           <p class="chapeau">Quatre blancs, soixante secondes. Tu reçois ta routine coréenne sur mesure, le guide « 3 gestes, pas 10 » et 15&nbsp;% sur ta première commande.</p>
 
           <div class="diagnostic" data-quiz>
             <form class="diagnostic__form" novalidate>
               <p class="phrase">
-                En fin de journée, ma peau est <button class="trou actif" type="button" data-trou="0" aria-label="Premier blanc : ta peau en fin de journée"><span data-mot>&nbsp;</span></button>,
-                mon souci n°1, c'est <button class="trou" type="button" data-trou="1" aria-label="Deuxième blanc : ton souci numéro 1"><span data-mot>&nbsp;</span></button>,
-                et ma routine aujourd'hui, c'est <button class="trou" type="button" data-trou="2" aria-label="Troisième blanc : ta routine actuelle"><span data-mot>&nbsp;</span></button>.
+                En fin de journée, <span class="vignette vignette--a" aria-hidden="true"><img src="images/capture-portrait.webp" alt="" width="900" height="1080" style="object-position:50% 22%"></span> ma peau est <button class="trou actif" type="button" data-trou="0" aria-label="Premier blanc : ta peau en fin de journée"><span data-mot>&nbsp;</span></button>,
+                mon souci n°1 <span class="vignette vignette--b" aria-hidden="true"><img src="images/benefice-texture.webp" alt="" width="900" height="1080" style="object-position:50% 45%"></span>, c'est <button class="trou" type="button" data-trou="1" aria-label="Deuxième blanc : ton souci numéro 1"><span data-mot>&nbsp;</span></button>,
+                et ma routine <span class="vignette vignette--c" aria-hidden="true"><img src="images/benefice-gamme.webp" alt="" width="900" height="1080" style="object-position:40% 60%"></span> aujourd'hui, c'est <button class="trou" type="button" data-trou="2" aria-label="Troisième blanc : ta routine actuelle"><span data-mot>&nbsp;</span></button>.
                 <span class="phrase__fin" data-fin>Envoie-la à <input class="trou trou--champ" type="text" name="prenom" placeholder="ton prénom" autocomplete="given-name" aria-label="Ton prénom" required>, sur <span class="insecable"><input class="trou trou--champ" type="email" name="email" placeholder="ton e-mail" autocomplete="email" inputmode="email" aria-label="Ton adresse e-mail" required>.</span></span>
               </p>
 
@@ -93,19 +93,14 @@
           </div>
         </div>
 
-        <aside class="phrase-cote" aria-label="Aperçu de ta routine">
-          <figure class="phrase-photo">
-            <img src="images/capture-portrait.webp" alt="Jeune femme à la peau nette, la main dans les cheveux" width="900" height="1125" fetchpriority="high">
-          </figure>
-          <div class="esquisse" aria-live="polite">
-            <p class="esquisse__titre">Ta routine se dessine…</p>
-            <ol>
-              <li data-esquisse-ligne="0"><span>&nbsp;</span></li>
-              <li data-esquisse-ligne="1"><span>&nbsp;</span></li>
-              <li data-esquisse-ligne="2"><span>&nbsp;</span></li>
-            </ol>
-          </div>
-        </aside>
+        <div class="esquisse" aria-live="polite">
+          <p class="esquisse__titre">Ta routine se dessine…</p>
+          <ol>
+            <li data-esquisse-ligne="0"><span>&nbsp;</span></li>
+            <li data-esquisse-ligne="1"><span>&nbsp;</span></li>
+            <li data-esquisse-ligne="2"><span>&nbsp;</span></li>
+          </ol>
+        </div>
       </div>
     </section>
 

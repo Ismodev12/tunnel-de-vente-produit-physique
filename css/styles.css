@@ -521,92 +521,98 @@ p { margin: 0; text-wrap: pretty; }
 .capture-hero { position: relative; overflow: hidden; }
 @keyframes entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* ---------- Diagnostic en phrase à compléter ---------- */
-.phrase-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: center;
-  min-height: min(calc(100vh - 78px), 920px);
-  padding-top: clamp(28px, 4vw, 56px);
-  padding-bottom: clamp(48px, 6vw, 80px);
+/* ---------- Diagnostic en phrase à compléter : composition centrée, photos glissées dans le texte ---------- */
+.phrase-scene {
+  position: relative;
+  z-index: 1;
+  min-height: min(calc(100vh - 78px), 940px);
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: clamp(48px, 6vw, 88px);
+  text-align: center;
 }
-.phrase-titre { font-size: clamp(40px, 4.4vw, 62px); max-width: 15ch; }
-.phrase-col .chapeau { margin-top: 18px; max-width: 42ch; }
-.diagnostic { margin-top: clamp(30px, 4vw, 48px); scroll-margin-top: 100px; }
-.manuscrite, .trou, .mot span, .reponses__groupe legend, .esquisse { font-family: "Caveat", "Segoe Print", cursive; }
+.phrase-titre { margin: 0 auto; font-size: clamp(30px, 3.2vw, 46px); max-width: none; }
+.phrase-col .chapeau { margin: 16px auto 0; max-width: 50ch; }
+.diagnostic { margin-top: clamp(34px, 4.5vw, 60px); scroll-margin-top: 100px; }
+.trou, .mot span, .reponses__groupe legend, .esquisse { font-family: "Caveat", "Segoe Print", cursive; }
 
-.phrase { margin: 0; font-family: var(--titre); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.6; color: var(--prune); }
+.phrase { max-width: 24ch; margin: 0 auto; font-family: var(--titre); font-size: clamp(32px, 4.3vw, 64px); line-height: 1.5; letter-spacing: -0.015em; color: var(--prune); }
+/* les petites photos glissées entre les mots */
+.vignette { display: inline-block; height: 1.12em; margin: 0 0.08em; vertical-align: -0.24em; overflow: hidden; background: var(--creme-2); box-shadow: 0 10px 22px -10px rgba(51, 21, 42, 0.45); }
+.vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vignette--a { width: 2.3em; border-radius: 999px; transform: rotate(-5deg); }
+.vignette--b { width: 1.12em; border-radius: 50%; transform: rotate(4deg); }
+.vignette--c { width: 0.92em; height: 1.24em; border-radius: 1em 1em 0.18em 0.18em; transform: rotate(-3deg); }
+
 .trou {
   position: relative;
   display: inline-block;
-  min-width: 4.2em;
-  margin: 0 0.08em;
-  padding: 0 0.2em;
+  min-width: 3.6em;
+  margin: 0 0.06em;
+  padding: 0 0.18em;
   border: 0;
   border-bottom: 3px dashed var(--rose);
+  border-radius: 0;
   background: none;
-  font-size: 1.22em;
+  font-size: 1.12em;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--framboise);
   text-align: center;
   vertical-align: baseline;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 0.25s;
 }
+.trou:focus { outline: none; }
 .trou.actif { border-bottom-style: solid; border-bottom-color: var(--framboise); }
-.trou.actif:not(.rempli)::after { content: ""; position: absolute; left: 50%; bottom: 0.18em; width: 2px; height: 0.8em; background: var(--framboise); animation: curseur 1s steps(1) infinite; }
+.trou:focus-visible { border-bottom-width: 5px; border-bottom-style: solid; border-bottom-color: var(--prune); }
+.trou.actif:not(.rempli)::after { content: ""; position: absolute; left: 50%; bottom: 0.18em; width: 2px; height: 0.75em; background: var(--framboise); animation: curseur 1s steps(1) infinite; }
 @keyframes curseur { 50% { opacity: 0; } }
 .trou.rempli { border-bottom-color: rgba(194, 51, 90, 0.35); border-bottom-style: solid; }
 .trou span { display: inline-block; }
 .trou.ecrit span { animation: ecrire 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
 @keyframes ecrire { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -10% -20% 0); } }
-.trou:focus-visible { outline: 3px solid var(--prune); outline-offset: 3px; border-radius: 4px; }
-.trou--champ { min-width: 0; width: 7ch; text-align: left; cursor: text; font-family: "Caveat", "Segoe Print", cursive; }
+.trou--champ { min-width: 0; width: 7ch; text-align: left; cursor: text; }
 .trou--champ::placeholder { color: rgba(194, 51, 90, 0.4); font-weight: 500; }
-.trou--champ:focus { outline: none; border-bottom-style: solid; border-bottom-color: var(--framboise); }
+.trou--champ:focus { border-bottom-style: solid; border-bottom-color: var(--framboise); }
 .trou--champ.erreur { border-bottom-color: #d0342c; }
 .insecable { white-space: nowrap; }
 .phrase__fin { display: none; }
 .phrase__fin.visible { display: inline; animation: entree 0.5s var(--ease); }
 
 /* les mots proposés pour le blanc en cours */
-.reponses { margin-top: clamp(22px, 3vw, 34px); min-height: 150px; }
-.reponses__groupe { display: none; flex-wrap: wrap; gap: 10px clamp(24px, 3vw, 44px); margin: 0; padding: 0; border: 0; min-width: 0; }
+.reponses { margin-top: clamp(24px, 3vw, 38px); min-height: 140px; }
+.reponses__groupe { display: none; flex-wrap: wrap; justify-content: center; gap: 12px clamp(28px, 4vw, 56px); margin: 0; padding: 0; border: 0; min-width: 0; }
 .reponses__groupe.actif { display: flex; animation: entree 0.4s var(--ease); }
-.reponses__groupe legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; font-size: 24px; color: var(--prune-doux); }
+.reponses__groupe legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-size: 25px; color: var(--prune-doux); text-align: center; }
 .mot { position: relative; cursor: pointer; }
 .mot input { position: absolute; opacity: 0; pointer-events: none; }
-.mot span { display: flex; flex-direction: column; font-size: clamp(32px, 2.8vw, 40px); font-weight: 700; line-height: 1.05; color: var(--prune); text-decoration: underline wavy transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; transition: color 0.2s, text-decoration-color 0.2s; }
+.mot span { display: flex; flex-direction: column; align-items: center; font-size: clamp(32px, 2.8vw, 42px); font-weight: 700; line-height: 1.05; color: var(--prune); text-decoration: underline wavy transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; transition: color 0.2s, text-decoration-color 0.2s; }
 .mot small { margin-top: 6px; font-family: var(--texte, "Manrope"), sans-serif; font-size: 16px; font-weight: 500; color: var(--prune-doux); text-decoration: none; }
 @media (hover: hover) { .mot:hover span { color: var(--framboise); text-decoration-color: var(--rose); } }
 .mot input:checked + span { color: var(--framboise); text-decoration-color: var(--framboise); }
-.mot input:focus-visible + span { outline: 3px solid var(--prune); outline-offset: 4px; border-radius: 6px; }
+.mot input:focus-visible + span { text-decoration-color: var(--prune); }
 .secoue { animation: secoue 0.3s; }
 @keyframes secoue { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
 .diagnostic__form.complet .reponses { display: none; }
-.diagnostic__envoi { display: none; margin-top: 30px; }
+.diagnostic__envoi { display: none; margin-top: 34px; }
 .diagnostic__envoi.visible { display: block; animation: entree 0.5s var(--ease); }
 .diagnostic__mention { margin-top: 14px; font-size: 15px; color: var(--prune-doux); }
 .diagnostic__form.envoye { display: none; }
+.phrase-scene .succes { max-width: 640px; margin: 0 auto; text-align: left; }
 
-/* à droite : le portrait et la routine qui s'écrit */
-.phrase-photo { margin: 0; }
-.phrase-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 28px 28px; background: var(--creme-2); box-shadow: 0 40px 70px -40px rgba(51, 21, 42, 0.45); }
-.esquisse { margin-top: 22px; padding-left: 8px; }
-.esquisse__titre { margin: 0; font-size: 30px; font-weight: 700; color: var(--framboise); transform: rotate(-2deg); }
-.esquisse ol { margin: 8px 0 0; padding-left: 30px; font-size: 27px; line-height: 1.35; color: var(--prune); }
-.esquisse li { min-height: 1.35em; border-bottom: 1px dashed rgba(51, 21, 42, 0.18); }
-.esquisse li::marker { color: var(--rose); font-weight: 700; }
+/* la routine qui s'écrit, en une ligne sous la phrase */
+.esquisse { margin-top: clamp(40px, 5vw, 64px); }
+.esquisse__titre { margin: 0; font-size: 30px; font-weight: 700; color: var(--framboise); }
+.esquisse ol { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px clamp(24px, 4vw, 56px); margin: 10px 0 0; padding: 0; list-style: none; counter-reset: esquisse; font-size: 27px; line-height: 1.3; color: var(--prune); }
+.esquisse li { counter-increment: esquisse; min-width: 9em; padding: 0 0.3em 4px; border-bottom: 1px dashed rgba(51, 21, 42, 0.2); }
+.esquisse li::before { content: counter(esquisse) ". "; color: var(--rose); font-weight: 700; }
 .esquisse li.ecrit span { animation: ecrire 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
 
-@media (max-width: 960px) {
-  .phrase-grille { grid-template-columns: minmax(0, 1fr); min-height: 0; align-items: start; }
-  .phrase-photo { display: none; }
-  .phrase-cote { order: 2; }
-  .esquisse { margin-top: 0; }
+@media (max-width: 760px) {
+  .phrase { max-width: none; }
+  .esquisse ol { flex-direction: column; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .trou.ecrit span, .esquisse li.ecrit span, .trou.actif:not(.rempli)::after { animation: none; }
@@ -642,7 +648,9 @@ p { margin: 0; text-wrap: pretty; }
   border-radius: var(--rayon-s);
   background: var(--rose-pale);
 }
-.code strong { font-family: var(--titre); font-size: 30px; letter-spacing: 0.08em; color: var(--framboise); }
+.code > div { min-width: 0; }
+.code strong { font-family: var(--titre); font-size: clamp(22px, 6vw, 30px); letter-spacing: 0.06em; color: var(--framboise); }
+.code button { flex: none; }
 .code button { border: 0; background: var(--blanc); border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 16px; cursor: pointer; }
 .routine-perso { margin: 18px 0 6px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .routine-perso li { font-size: 18px; padding-left: 30px; position: relative; }
