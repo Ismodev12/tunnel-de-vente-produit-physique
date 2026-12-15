@@ -246,6 +246,125 @@
     o.observe(el);
   });
 
+  /* ---------- Page de vente : le carnet de peau qu'on feuillette ----------
+     Chaque double page est un onglet. Sur grand écran, la page tourne en 3D :
+     une feuille clonée pivote autour de la reliure pendant que le contenu change dessous. */
+  (function carnet() {
+    const racine = document.querySelector("[data-carnet]");
+    if (!racine) return;
+    racine.classList.add("js-carnet");
+    const livre = racine.querySelector(".carnet__livre");
+    const onglets = Array.from(racine.querySelectorAll('[role="tab"]'));
+    const doubles = Array.from(racine.querySelectorAll(".carnet__double"));
+    const suiv = racine.querySelector(".carnet__coin--suiv");
+    const prec = racine.querySelector(".carnet__coin--prec");
+    const large = window.matchMedia("(min-width: 861px)");
+    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let actuel = 0;
+    let occupe = false;
+
+    const moitie = (d, cote) => d.querySelector(cote === "g" ? ".carnet__page--g" : ".carnet__page--d");
+
+    function etat(i) {
+      doubles.forEach((d, k) => {
+        const on = k === i;
+        d.classList.toggle("actif", on);
+        d.classList.remove("sortant");
+        d.inert = !on;
+        d.setAttribute("aria-hidden", String(!on));
+        d.querySelectorAll(".carnet__page").forEach((p) => (p.style.visibility = ""));
+      });
+      onglets.forEach((o, k) => {
+        o.setAttribute("aria-selected", String(k === i));
+        o.tabIndex = k === i ? 0 : -1;
+      });
+      prec.classList.toggle("masque", i === 0);
+      suiv.classList.toggle("masque", i === doubles.length - 1);
+      actuel = i;
+    }
+
+    function face(page, dos) {
+      const f = document.createElement("div");
+      f.className = "carnet__face" + (dos ? " carnet__face--dos" : "");
+      const copie = page.cloneNode(true);
+      copie.style.visibility = "visible";
+      f.appendChild(copie);
+      return f;
+    }
+
+    function aller(i) {
+      if (occupe || i === actuel || i < 0 || i >= doubles.length) return;
+      const ancien = doubles[actuel];
+      const nouveau = doubles[i];
+      const avant = i > actuel;
+
+      if (!large.matches || reduit.matches || !livre.animate) {
+        etat(i);
+        nouveau.style.setProperty("--sens", avant ? "28px" : "-28px");
+        nouveau.classList.remove("entree");
+        void nouveau.offsetWidth;
+        nouveau.classList.add("entree");
+        return;
+      }
+
+      occupe = true;
+      // côté qui tourne : la page de droite en avançant, celle de gauche en reculant
+      const tourne = avant ? "d" : "g";
+      const dessous = avant ? "g" : "d";
+      const feuille = document.createElement("div");
+      feuille.className = "carnet__feuille " + (avant ? "carnet__feuille--avant" : "carnet__feuille--arriere");
+      feuille.setAttribute("aria-hidden", "true");
+      feuille.appendChild(face(moitie(ancien, tourne), false));
+      feuille.appendChild(face(moitie(nouveau, dessous), true));
+      livre.appendChild(feuille);
+
+      etat(i);
+      ancien.classList.add("sortant");
+      ancien.inert = true;
+      moitie(nouveau, dessous).style.visibility = "hidden";
+      moitie(ancien, tourne).style.visibility = "hidden";
+
+      const angle = avant ? -180 : 180;
+      const anim = feuille.animate(
+        [{ transform: "rotateY(0deg)" }, { transform: "rotateY(" + angle / 2 + "deg)", offset: 0.5 }, { transform: "rotateY(" + angle + "deg)" }],
+        { duration: 950, easing: "cubic-bezier(.645,.045,.355,1)" }
+      );
+      feuille.querySelectorAll(".carnet__face").forEach((f) =>
+        f.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 950, pseudoElement: "::after" })
+      );
+      anim.onfinish = () => {
+        feuille.remove();
+        etat(i);
+        occupe = false;
+      };
+    }
+
+    onglets.forEach((o, k) => o.addEventListener("click", () => aller(k)));
+    suiv.addEventListener("click", () => aller(actuel + 1));
+    prec.addEventListener("click", () => aller(actuel - 1));
+
+    racine.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+      const cible = { ArrowRight: actuel + 1, ArrowDown: actuel + 1, ArrowLeft: actuel - 1, ArrowUp: actuel - 1, Home: 0, End: doubles.length - 1 }[e.key];
+      if (cible === undefined) return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(doubles.length - 1, cible));
+      aller(i);
+      onglets[i].focus();
+    });
+
+    // balayage au doigt
+    let x0 = null, y0 = 0;
+    livre.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { x0 = e.clientX; y0 = e.clientY; } });
+    livre.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) aller(actuel + (dx < 0 ? 1 : -1));
+    });
+
+    etat(0);
+  })();
+
   /* ---------- Page de capture : diagnostic en 4 étapes ---------- */
   var quiz = document.querySelector("[data-quiz]");
   if (quiz) {

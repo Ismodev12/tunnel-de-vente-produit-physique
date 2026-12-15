@@ -682,21 +682,7 @@ figure { margin: 0; }
   .coffret-ligne__img { aspect-ratio: 4 / 3; }
 }
 
-.semaines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
-.semaine { padding: 0 28px 0 0; position: relative; }
-.semaine__point { display: flex; align-items: center; gap: 0; margin-bottom: 26px; }
-.semaine__point b { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: var(--framboise); color: var(--blanc); font-family: var(--titre); font-weight: 500; font-size: 22px; flex: none; }
-.semaine__point i { flex: 1; height: 2px; background: linear-gradient(90deg, var(--rose), rgba(239, 157, 176, 0.2)); }
-.semaine:last-child .semaine__point i { background: transparent; }
-.semaine h3 { font-size: clamp(24px, 2.1vw, 28px); }
-.semaine p { margin-top: 12px; color: var(--prune-doux); font-size: 19px; }
 .note-resultats { margin-top: 40px; font-size: 16px; color: var(--prune-doux); }
-@media (max-width: 900px) {
-  .semaines { grid-template-columns: 1fr; gap: 34px; }
-  .semaine { padding: 0 0 0 90px; }
-  .semaine__point { position: absolute; left: 0; top: -6px; }
-  .semaine__point i { display: none; }
-}
 
 
 /* Formules */
@@ -1132,4 +1118,149 @@ figure { margin: 0; }
 @media (max-width: 560px) {
   .guirlande { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin: 0 auto; }
   .cadeaux-total__texte { max-width: none; }
+}
+
+/* =====================================================================
+   Résultats : le carnet de peau qu'on feuillette (page de vente)
+   ===================================================================== */
+.section-carnet { background: linear-gradient(180deg, var(--creme) 0%, #fbe8e1 100%); }
+.carnet-entete { max-width: 760px; }
+.carnet-entete p { margin-top: 20px; font-size: clamp(20px, 1.7vw, 23px); color: var(--prune-doux); }
+.manuscrit, .carnet__jour, .carnet__note, .polaroid figcaption, .carnet__aparte, .meteo p, .carnet__folio, .carnet__aide, .carnet__onglet { font-family: "Caveat", "Segoe Print", cursive; }
+
+.carnet { position: relative; max-width: 1180px; margin: clamp(40px, 5vw, 64px) auto 0; padding-right: 74px; }
+.carnet__livre {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--framboise) 0%, var(--framboise-fonce) 100%);
+  box-shadow: 0 50px 90px -40px rgba(51, 21, 42, 0.55), 0 12px 24px -12px rgba(51, 21, 42, 0.35);
+  perspective: 2600px;
+}
+/* l'ombre du pli central, au-dessus des pages */
+.carnet__livre::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 60px;
+  margin-left: -30px;
+  background: linear-gradient(90deg, transparent, rgba(80, 40, 30, 0.12) 46%, rgba(80, 40, 30, 0.2) 50%, rgba(80, 40, 30, 0.12) 54%, transparent);
+  pointer-events: none;
+  z-index: 4;
+}
+.carnet__double { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); visibility: hidden; }
+.carnet__double.actif { visibility: visible; z-index: 2; }
+.carnet__double.sortant { visibility: visible; z-index: 1; }
+.carnet__page { position: relative; min-height: 580px; padding: 52px clamp(28px, 4vw, 56px) 64px; background: #fffdf8; }
+.carnet__page--g { border-radius: 8px 2px 2px 8px; background: linear-gradient(90deg, #fffdf8 0%, #fffdf8 88%, #f3e8de 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+.carnet__page--d { border-radius: 2px 8px 8px 2px; background: linear-gradient(90deg, #f3e8de 0%, #fffdf8 10%); }
+
+/* polaroid scotché */
+.polaroid { position: relative; width: min(330px, 86%); margin: 0; padding: 14px 14px 58px; background: var(--blanc); box-shadow: 0 18px 30px -14px rgba(51, 21, 42, 0.35), 0 2px 4px rgba(51, 21, 42, 0.08); transform: rotate(var(--rot, -3deg)); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 27px; color: var(--prune); }
+.scotch { position: absolute; top: -16px; width: 108px; height: 34px; background: rgba(239, 157, 176, 0.6); clip-path: polygon(3% 0, 97% 4%, 100% 22%, 96% 45%, 100% 70%, 97% 100%, 2% 96%, 0 74%, 4% 50%, 0 26%); }
+.scotch--a { left: -24px; transform: rotate(-32deg); }
+.scotch--b { right: -24px; transform: rotate(28deg); background: rgba(220, 235, 223, 0.85); }
+.carnet__aparte { position: relative; margin: 0; padding-left: 74px; font-size: 29px; line-height: 1.1; color: var(--framboise); transform: rotate(-3deg); }
+.carnet__aparte svg { position: absolute; left: 0; top: -26px; width: 64px; fill: none; stroke: var(--framboise); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* page de droite */
+.carnet__jour { font-size: 36px; font-weight: 700; line-height: 1; color: var(--framboise); }
+.carnet__page--d h3 { margin-top: 8px; font-size: clamp(32px, 3.1vw, 44px); }
+.carnet__note { margin-top: 22px; font-size: clamp(29px, 2.4vw, 34px); line-height: 1.32; color: var(--prune); }
+.carnet__note mark {
+  color: inherit;
+  padding: 0 0.12em;
+  background: linear-gradient(100deg, transparent 0.2em, rgba(239, 157, 176, 0.6) 0.3em, rgba(239, 157, 176, 0.5) calc(100% - 0.3em), transparent calc(100% - 0.2em)) no-repeat 0 85% / 0% 0.62em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.carnet__double.actif .carnet__note mark, .carnet__feuille mark, .carnet:not(.js-carnet) .carnet__note mark { background-size: 100% 0.62em; transition: background-size 0.9s var(--ease) 0.45s; }
+.meteo { display: flex; align-items: center; gap: 18px; margin-top: 30px; padding-top: 22px; border-top: 2px dashed rgba(51, 21, 42, 0.14); }
+.meteo svg { width: 70px; height: 70px; flex: none; }
+.meteo p { margin: 0; font-size: 30px; line-height: 1.1; color: var(--prune); }
+.meteo span { display: block; margin-bottom: 4px; font-family: var(--texte, "Manrope"), sans-serif; font-size: 16px; font-weight: 700; color: var(--prune-doux); }
+.carnet__folio { position: absolute; left: clamp(28px, 4vw, 56px); bottom: 22px; font-size: 22px; color: var(--prune-doux); }
+.carnet__aide { position: absolute; right: 90px; bottom: 26px; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 26px; color: var(--framboise); transform: rotate(-4deg); }
+.carnet__aide svg { width: 52px; fill: none; stroke: var(--framboise); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* onglets qui dépassent du carnet */
+.carnet__onglets { position: absolute; z-index: 0; top: 56px; right: 0; display: flex; flex-direction: column; gap: 12px; width: 108px; }
+.carnet__onglet {
+  height: 74px;
+  padding: 0 0 0 52px;
+  border: 0;
+  border-radius: 0 16px 16px 0;
+  background: var(--teinte);
+  color: var(--prune);
+  font-size: 32px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 10px 0 12px -8px rgba(51, 21, 42, 0.3);
+  transform: translateX(-10px);
+  transition: transform 0.35s var(--ease), color 0.2s;
+}
+.carnet__onglet[aria-selected="true"] { transform: translateX(0); color: var(--framboise-fonce); }
+@media (hover: hover) and (pointer: fine) {
+  .carnet__onglet:not([aria-selected="true"]):hover { transform: translateX(-4px); }
+}
+.carnet__onglet:focus-visible { outline: 3px solid var(--prune); outline-offset: 2px; }
+
+/* coins cornés pour tourner la page */
+.carnet__coin { position: absolute; z-index: 6; bottom: 14px; width: 62px; height: 62px; padding: 0; border: 0; cursor: pointer; transition: width 0.3s var(--ease), height 0.3s var(--ease); }
+.carnet__coin--suiv { right: 14px; border-radius: 0 0 8px 0; background: linear-gradient(to bottom right, #efe1d4 0%, #f8efe6 49%, rgba(51, 21, 42, 0.18) 50%, var(--framboise-fonce) 54%); filter: drop-shadow(-3px -3px 4px rgba(51, 21, 42, 0.12)); }
+.carnet__coin--prec { left: 14px; border-radius: 0 0 0 8px; background: linear-gradient(to bottom left, #efe1d4 0%, #f8efe6 49%, rgba(51, 21, 42, 0.18) 50%, var(--framboise) 54%); filter: drop-shadow(3px -3px 4px rgba(51, 21, 42, 0.12)); }
+.carnet__coin.masque { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .carnet__coin:hover { width: 84px; height: 84px; }
+}
+.carnet__coin:focus-visible { outline: 3px solid var(--prune); outline-offset: 2px; }
+@keyframes coin-invite { 0%, 100% { width: 62px; height: 62px; } 40% { width: 88px; height: 88px; } }
+.carnet.visible .carnet__coin--suiv { animation: coin-invite 1.1s var(--ease) 1s 2; }
+
+/* la feuille qui tourne */
+.carnet__feuille { position: absolute; z-index: 5; top: 14px; bottom: 14px; width: calc(50% - 14px); transform-style: preserve-3d; pointer-events: none; }
+.carnet__feuille--avant { left: 50%; transform-origin: 0 50%; }
+.carnet__feuille--arriere { right: 50%; transform-origin: 100% 50%; }
+.carnet__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.carnet__face > .carnet__page { height: 100%; min-height: 0; }
+.carnet__face--dos { transform: rotateY(180deg); }
+.carnet__face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(51, 21, 42, 0.16), transparent 40%); opacity: 0; }
+.carnet__face .carnet__aide { display: none; }
+
+/* changement de page sans 3D (mobile, mouvement réduit) */
+@keyframes carnet-entree { from { opacity: 0; transform: translateX(var(--sens, 24px)); } to { opacity: 1; transform: none; } }
+.carnet__double.entree { animation: carnet-entree 0.45s var(--ease); }
+
+@media (max-width: 860px) {
+  .carnet { padding-right: 0; padding-top: 58px; }
+  .carnet__onglets { top: 0; right: auto; left: 18px; flex-direction: row; width: auto; gap: 8px; }
+  .carnet__onglet { width: 76px; height: 76px; padding: 6px 0 0; line-height: 1.1; border-radius: 16px 16px 0 0; text-align: center; vertical-align: top; align-self: flex-start; box-shadow: inset 0 -10px 12px -8px rgba(51, 21, 42, 0.3); transform: translateY(8px); font-size: 28px; }
+  .carnet__onglet[aria-selected="true"] { transform: translateY(-4px); }
+  .carnet__double { grid-template-columns: minmax(0, 1fr); }
+  .carnet__livre::after { display: none; }
+  .carnet__page { min-height: 0; }
+  .carnet__page--g { padding: 40px 24px 30px; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #fffdf8 85%, #f3e8de 100%); }
+  .carnet__page--d { padding: 30px 26px 84px; border-radius: 2px 2px 8px 8px; background: linear-gradient(180deg, #f3e8de 0%, #fffdf8 6%); }
+  .carnet__aide { right: 84px; bottom: 24px; font-size: 24px; }
+}
+@media (max-width: 480px) {
+  .carnet__onglets { left: 10px; gap: 6px; }
+  .carnet__onglet { width: 64px; font-size: 26px; }
+  .carnet__note { font-size: 28px; }
+  .meteo svg { width: 58px; height: 58px; }
+  .meteo p { font-size: 27px; }
+  .carnet__aparte { font-size: 26px; }
+  .carnet__aide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carnet.visible .carnet__coin--suiv { animation: none; }
+  .carnet__double.entree { animation: none; }
+  .carnet__note mark { transition: none !important; }
 }
