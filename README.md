@@ -24,6 +24,7 @@ Puis http://localhost:8123
 
 - **Vidéos** : chaque bloc `<div class="video">` est un décor prêt à recevoir ta vidéo. Remplace-le par ton iframe YouTube, Vimeo ou Wistia (commentaires `VIDÉO :` dans le HTML).
 - **Avis clients et fondatrice** : prénoms, photos, textes et la persona « Ha-eun Lim » sont des exemples (commentaires `AVIS D'EXEMPLE` et `PERSONA D'EXEMPLE`). Remplace-les par de vrais avis et la vraie personne derrière la marque.
+- **Carnet de peau (section résultats)** : les 4 polaroids montrent une même modèle Unsplash pour illustrer le parcours. Remplace-les par les photos d'une vraie cliente, prises avec son accord, aux mêmes étapes (J1, J7, J14, J28).
 - **Allégations produit** : « Fabriqué en Corée du Sud », « Sous contrôle dermatologique », « Vegan », pourcentages d'actifs, délais de livraison : à vérifier avec ton fabricant.
 - **Prix, codes promo, crème en option** : tout est réglé dans l'objet `OFFRE` en haut de `js/script.js`.
 - **Envoi des prospects** : fonction `envoyerProspect()` dans `js/script.js` (systeme.io, Brevo, Mailchimp ou webhook).
