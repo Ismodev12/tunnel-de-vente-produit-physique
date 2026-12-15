@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnostic peau gratuit · YEON</title>
+  <meta name="description" content="4 questions, 60 secondes : reçois ta routine coréenne sur mesure, le guide « 3 gestes, pas 10 » et 15&nbsp;% sur ta première commande YEON.">
+  <meta name="theme-color" content="#fff7f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/hero-capture.webp">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="conteneur entete__in">
+      <a class="logo" href="index.html" aria-label="YEON, accueil">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4c3.2 3.8 3.6 10.6 0 16.5C12.4 14.6 12.8 7.8 16 4z"/><path d="M3.5 11.5c6 .2 10.4 4 12 9.6-6-.2-10.4-4-12-9.6z" opacity=".7"/><path d="M28.5 11.5c-6 .2-10.4 4-12 9.6 6-.2 10.4-4 12-9.6z" opacity=".7"/><path d="M5 25h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>YEON</span>
+      </a>
+      <p class="entete__info">Diagnostic gratuit · 60 secondes</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HÉROS + DIAGNOSTIC ============ -->
+    <section class="capture-hero" id="diagnostic">
+      <div class="halo halo--rose" style="width:520px;height:520px;left:-180px;top:60px"></div>
+      <div class="halo halo--peche" style="width:380px;height:380px;left:32%;bottom:-120px"></div>
+      <div class="conteneur capture-hero__grille">
+        <div class="capture-hero__texte">
+          <h1>La routine dont ta peau a <em>vraiment</em> besoin.</h1>
+          <p class="chapeau">4 questions, 60 secondes. Tu reçois ta routine coréenne sur mesure, le guide « 3 gestes, pas 10 » et 15&nbsp;% sur ta première commande.</p>
+
+          <div class="quiz" data-quiz>
+            <div class="quiz__contenu">
+              <div class="quiz__progres">
+                <span data-compteur>Question 1 sur 4</span>
+                <span class="quiz__piste" aria-hidden="true"><i></i></span>
+              </div>
+
+              <form novalidate>
+                <fieldset class="quiz__etape active">
+                  <legend>Comment est ta peau en fin de journée ?</legend>
+                  <div class="choix">
+                    <label><input type="radio" name="peau" value="seche"><span>Sèche<small>Elle tire, elle pèle par endroits</small></span></label>
+                    <label><input type="radio" name="peau" value="grasse"><span>Grasse<small>Elle brille sur tout le visage</small></span></label>
+                    <label><input type="radio" name="peau" value="mixte"><span>Mixte<small>Brillante au centre, sèche sur les joues</small></span></label>
+                    <label><input type="radio" name="peau" value="sensible"><span>Sensible<small>Elle rougit, chauffe ou picote</small></span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="quiz__etape">
+                  <legend>Qu'est-ce qui te gêne le plus dans le miroir ?</legend>
+                  <div class="choix">
+                    <label><input type="radio" name="souci" value="rougeurs"><span>Les rougeurs<small>Joues, nez, contour de la bouche</small></span></label>
+                    <label><input type="radio" name="souci" value="imperfections"><span>Les imperfections<small>Boutons, points noirs, pores visibles</small></span></label>
+                    <label><input type="radio" name="souci" value="eclat"><span>Le teint terne<small>L'air fatigué, même reposée</small></span></label>
+                    <label><input type="radio" name="souci" value="deshydratation"><span>Les tiraillements<small>Après la douche ou le nettoyage</small></span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="quiz__etape">
+                  <legend>Ta routine actuelle, honnêtement ?</legend>
+                  <div class="choix">
+                    <label><input type="radio" name="routine" value="aucune"><span>Eau et savon<small>Rien de plus</small></span></label>
+                    <label><input type="radio" name="routine" value="simple"><span>2 ou 3 produits<small>Nettoyant, crème, parfois un sérum</small></span></label>
+                    <label><input type="radio" name="routine" value="chargee"><span>5 produits ou plus<small>J'ai une étagère entière</small></span></label>
+                    <label><input type="radio" name="routine" value="variable"><span>Ça change tout le temps<small>Je teste, j'abandonne, je recommence</small></span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="quiz__etape">
+                  <legend>Où t'envoie-t-on ta routine ?</legend>
+                  <div class="champ">
+                    <label for="prenom">Ton prénom</label>
+                    <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
+                  </div>
+                  <div class="champ">
+                    <label for="email">Ton adresse e-mail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                  </div>
+                </fieldset>
+
+                <div class="quiz__nav">
+                  <button class="retour" type="button" data-retour hidden>Retour</button>
+                  <button class="btn" type="button" data-suivant>Continuer</button>
+                </div>
+              </form>
+              <p class="quiz__mention">Gratuit. Un e-mail utile par semaine, désinscription en un clic.</p>
+            </div>
+
+            <div class="succes" data-succes aria-live="polite">
+              <h2>C'est envoyé, <span data-prenom>toi</span> !</h2>
+              <p>Ta routine complète arrive dans ta boîte mail d'ici deux minutes (pense à regarder l'onglet Promotions). Voici déjà l'essentiel :</p>
+              <ul class="routine-perso" data-routine></ul>
+              <div class="code">
+                <div>
+                  <span style="display:block;font-size:16px;font-weight:700;color:var(--prune-doux)">Ton code de bienvenue</span>
+                  <strong>BIENVENUE15</strong>
+                </div>
+                <button type="button" data-copier="BIENVENUE15">Copier</button>
+              </div>
+              <a class="btn btn--large" href="vente.html?code=BIENVENUE15">Découvrir le rituel avec -15&nbsp;%
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="capture-hero__photo">
+          <img src="images/hero-capture.webp" alt="Femme qui touche sa joue, peau lumineuse et apaisée" width="1100" height="1375" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDÉO ============ -->
+    <section class="section section--peche">
+      <div class="conteneur video-section">
+        <div data-apparition>
+          <h2>Avant de commencer : <em>les 3 erreurs</em> qui irritent ta peau.</h2>
+          <p class="chapeau">En 4 minutes, Ha-eun, pharmacienne et fondatrice de YEON, te montre les gestes du quotidien qui fragilisent ta barrière cutanée sans que tu t'en rendes compte. La troisième, presque tout le monde la fait chaque matin.</p>
+          <p style="margin-top:30px"><a class="lien-fleche" href="#diagnostic">Faire mon diagnostic
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></p>
+        </div>
+
+        <!-- VIDÉO : remplace ce bloc par ton iframe (YouTube, Vimeo...) -->
+        <div class="video" data-duree="4:08" data-apparition style="--delai:.1s">
+          <img src="images/fondatrice.webp" alt="Ha-eun, fondatrice de YEON, face caméra" loading="lazy" width="1000" height="1250" style="object-position:50% 22%">
+          <button class="video__lecture" type="button" aria-label="Lire la vidéo"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.6-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span></button>
+          <div class="video__barre" aria-hidden="true">
+            <span class="video__temps">0:00</span><span class="video__piste"><i></i></span><span>4:08</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CE QUE TU REÇOIS ============ -->
+    <section class="section">
+      <div class="halo halo--menthe" style="width:420px;height:420px;right:-140px;top:120px"></div>
+      <div class="conteneur">
+        <div class="entete-section entete-section--centre" data-apparition>
+          <h2>Dans ta boîte mail, <em>dans deux minutes.</em></h2>
+          <p>Trois choses, gratuites, que tu gardes même si tu n'achètes jamais rien chez nous.</p>
+        </div>
+        <div class="cadeaux-mail">
+          <article class="cadeau-mail" data-apparition>
+            <img src="images/texture-2.webp" alt="Textures de soins en gel et en crème" loading="lazy" width="1000" height="1000">
+            <div>
+              <h3>Ta routine sur mesure</h3>
+              <p>Construite à partir de tes réponses : quels gestes garder, lesquels arrêter, et dans quel ordre appliquer tes soins.</p>
+            </div>
+          </article>
+          <article class="cadeau-mail" data-apparition style="--delai:.08s">
+            <img src="images/flacon-marbre.webp" alt="Flacon compte-gouttes blanc sur du marbre" loading="lazy" width="900" height="1125">
+            <div>
+              <h3>Le guide « 3 gestes, pas 10 »</h3>
+              <p>12 pages illustrées pour comprendre ta barrière cutanée et alléger ta salle de bain sans rien perdre en résultat.</p>
+            </div>
+          </article>
+          <article class="cadeau-mail" data-apparition style="--delai:.16s">
+            <img src="images/coffret.webp" alt="Pot de crème et sérum posés sur du marbre avec de l'eucalyptus" loading="lazy" width="1400" height="1120">
+            <div>
+              <h3>15&nbsp;% sur ta première commande</h3>
+              <p>Ton code personnel, valable sur toute la gamme YEON, y compris le Rituel Peau Calme.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CITATION + RAPPEL ============ -->
+    <section class="section section--rose">
+      <div class="conteneur">
+        <figure class="citation" data-apparition>
+          <blockquote>« La plupart des peaux que je vois ne manquent pas de produits. Elles en ont trop. Mon travail, c'est d'en <em style="color:var(--framboise)">retirer</em>. »</blockquote>
+          <figcaption>
+            <img src="images/fondatrice.webp" alt="" loading="lazy" width="56" height="56">
+            Ha-eun Lim, pharmacienne et fondatrice de YEON
+          </figcaption>
+          <div><a class="btn" href="#diagnostic">Je fais mon diagnostic gratuit</a></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied__bas" style="padding-top:0">
+        <span>© <span data-annee>2026</span> YEON · Rituels coréens au lotus · <span class="credit-rare">Composants inspirés de <a href="https://rareui.com" target="_blank" rel="noopener">Rare UI</a></span></span>
+        <ul class="pied__liens">
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+# Clone local de Rare UI : licence Commons Clause, ne pas redistribuer
+vendor/
+.claude/settings.local.json
+.claude/
